@@ -311,18 +311,8 @@ const HeroSection = () => {
           )}
         </motion.div>
       </div>
-
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <a href="#features">
-          <ChevronDown className="text-zinc-500 scroll-indicator" size={32} />
-        </a>
-      </motion.div>
     </section>
+  </>
   );
 };
 
