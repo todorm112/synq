@@ -111,13 +111,13 @@ const HeroSection = () => {
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"]
+    offset: ["start start", "end start"]
   });
 
   // Card animation values based on scroll
-  const cardX = useTransform(scrollYProgress, [0, 0.3, 0.5], [300, 100, 0]);
-  const cardY = useTransform(scrollYProgress, [0, 0.3, 0.5], [-200, -50, 120]);
-  const cardScale = useTransform(scrollYProgress, [0, 0.3, 0.5], [0.4, 0.6, 0.55]);
+  const cardX = useTransform(scrollYProgress, [0, 0.3, 0.5], [250, 80, 0]);
+  const cardY = useTransform(scrollYProgress, [0, 0.3, 0.5], [-150, -30, 100]);
+  const cardScale = useTransform(scrollYProgress, [0, 0.3, 0.5], [0.4, 0.55, 0.5]);
   const cardRotateX = useTransform(scrollYProgress, [0, 0.3, 0.5], [45, 20, 0]);
   const cardRotateY = useTransform(scrollYProgress, [0, 0.3, 0.5], [-30, -15, 0]);
   const cardRotateZ = useTransform(scrollYProgress, [0, 0.3, 0.5], [20, 10, 0]);
@@ -134,15 +134,15 @@ const HeroSection = () => {
   });
 
   return (
-    <>
-      {/* Top Hero - Text Only */}
-      <section id="hero" className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 hero-glow" />
-        
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 text-center relative z-10">
+    <section id="hero" ref={containerRef} className="relative min-h-[180vh] overflow-hidden pt-20">
+      <div className="absolute inset-0 hero-glow" />
+      
+      <div className="sticky top-0 min-h-screen flex items-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 grid md:grid-cols-2 gap-8 items-center relative z-10 w-full">
+          {/* Left - Text Content */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
             <h1 
@@ -156,11 +156,11 @@ const HeroSection = () => {
               <span className="text-[#FF3B30]">Synq.</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-zinc-400 mb-8 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-zinc-400 mb-8 leading-relaxed max-w-lg">
               Premium NFC business cards that capture leads instantly. One tap connects your contact info, tracks engagement, and automates follow-ups.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4">
               <a href="#pricing">
                 <Button 
                   data-testid="hero-cta-btn"
@@ -169,50 +169,21 @@ const HeroSection = () => {
                   Get Your Card <ArrowRight className="ml-2" size={20} />
                 </Button>
               </a>
-              <a href="#demo">
+              <a href="#features">
                 <Button 
                   variant="outline" 
                   className="border-zinc-700 text-white hover:bg-zinc-800 px-8 py-6 text-lg rounded-sm"
                 >
-                  See How It Works
+                  See Features
                 </Button>
               </a>
             </div>
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="mt-16"
-          >
-            <a href="#demo">
-              <ChevronDown className="text-zinc-500 scroll-indicator mx-auto" size={32} />
-            </a>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Demo Section - Scroll-Driven NFC Animation */}
-      <section id="demo" ref={containerRef} className="relative min-h-[100vh] overflow-hidden">
-        <div className="absolute inset-0 hero-glow opacity-50" />
-        
-        <div className="sticky top-0 h-[80vh] flex flex-col items-center justify-center pt-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-4"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              <span className="text-white">One Tap. </span>
-              <span className="text-[#FF3B30]">Instant Connection.</span>
-            </h2>
-            <p className="text-zinc-400 text-lg">Scroll to see the magic</p>
+            
+            <p className="text-zinc-500 text-sm mt-8">↓ Scroll to see the magic</p>
           </motion.div>
 
-          {/* Animation Container */}
-          <div className="relative flex justify-center items-center h-[380px] w-full max-w-xl">
+          {/* Right - Phone Animation */}
+          <div className="relative flex justify-center items-center h-[450px]">
             
             {/* iPhone Frame */}
             <div className="relative z-10">
@@ -333,7 +304,7 @@ const HeroSection = () => {
               <img 
                 src={CARD_IMAGE}
                 alt="SYNQ Metal NFC Business Card"
-                className="w-72 h-auto rounded-lg"
+                className="w-64 h-auto rounded-lg"
                 style={{ 
                   filter: hasConnected 
                     ? 'drop-shadow(0 0 40px rgba(255, 59, 48, 0.6))' 
@@ -363,8 +334,8 @@ const HeroSection = () => {
             )}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 
