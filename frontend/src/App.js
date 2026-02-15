@@ -163,14 +163,19 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* NFC Tap Animation */}
-        <div className="relative flex justify-center items-center h-[500px]">
+        {/* NFC Tap Animation - Triggers on Scroll */}
+        <motion.div 
+          className="relative flex justify-center items-center h-[500px]"
+          onViewportEnter={startAnimation}
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {/* iPhone Frame */}
           <motion.div 
             className="relative z-10"
             initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
           >
             <div className="iphone-frame">
               {/* iPhone notch */}
