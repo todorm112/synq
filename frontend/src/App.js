@@ -1058,8 +1058,11 @@ function App() {
       />
       <Header />
       <HeroSection />
+      <StatsSection />
       <FeaturesSection />
+      <ReviewsSection />
       <PricingSection />
+      <FAQSection />
       <ContactSection />
       <Footer />
     </div>
