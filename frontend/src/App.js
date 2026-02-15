@@ -194,10 +194,10 @@ const HeroSection = () => {
       </section>
 
       {/* Demo Section - Scroll-Driven NFC Animation */}
-      <section id="demo" ref={containerRef} className="relative min-h-[150vh] overflow-hidden">
+      <section id="demo" ref={containerRef} className="relative min-h-[120vh] overflow-hidden">
         <div className="absolute inset-0 hero-glow opacity-50" />
         
-        <div className="sticky top-0 h-screen flex flex-col items-center justify-center">
+        <div className="sticky top-0 h-[90vh] flex flex-col items-center justify-center pt-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
