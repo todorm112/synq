@@ -119,56 +119,89 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 hero-glow" />
-      
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-24 grid md:grid-cols-2 gap-12 items-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h1 
-            data-testid="hero-title"
-            className="text-5xl md:text-7xl font-black tracking-tight mb-6"
-            style={{ fontFamily: 'Outfit, sans-serif' }}
+    <>
+      {/* Top Hero - Text Only */}
+      <section id="hero" className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
+        <div className="absolute inset-0 hero-glow" />
+        
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <span className="text-metal">Metal Cards.</span>
-            <br />
-            <span className="text-white">Digital </span>
-            <span className="text-[#FF3B30]">Synq.</span>
-          </h1>
+            <h1 
+              data-testid="hero-title"
+              className="text-5xl md:text-7xl font-black tracking-tight mb-6"
+              style={{ fontFamily: 'Outfit, sans-serif' }}
+            >
+              <span className="text-metal">Metal Cards.</span>
+              <br />
+              <span className="text-white">Digital </span>
+              <span className="text-[#FF3B30]">Synq.</span>
+            </h1>
+            
+            <p className="text-lg md:text-xl text-zinc-400 mb-8 leading-relaxed max-w-2xl mx-auto">
+              Premium NFC business cards that capture leads instantly. One tap connects your contact info, tracks engagement, and automates follow-ups.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#pricing">
+                <Button 
+                  data-testid="hero-cta-btn"
+                  className="bg-[#FF3B30] hover:bg-[#FF3B30]/90 text-white px-8 py-6 text-lg rounded-sm btn-primary"
+                >
+                  Get Your Card <ArrowRight className="ml-2" size={20} />
+                </Button>
+              </a>
+              <a href="#demo">
+                <Button 
+                  variant="outline" 
+                  className="border-zinc-700 text-white hover:bg-zinc-800 px-8 py-6 text-lg rounded-sm"
+                >
+                  See How It Works
+                </Button>
+              </a>
+            </div>
+          </motion.div>
           
-          <p className="text-lg md:text-xl text-zinc-400 mb-8 leading-relaxed max-w-lg">
-            Premium NFC business cards that capture leads instantly. One tap connects your contact info, tracks engagement, and automates follow-ups.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a href="#pricing">
-              <Button 
-                data-testid="hero-cta-btn"
-                className="bg-[#FF3B30] hover:bg-[#FF3B30]/90 text-white px-8 py-6 text-lg rounded-sm btn-primary"
-              >
-                Get Your Card <ArrowRight className="ml-2" size={20} />
-              </Button>
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+            className="mt-16"
+          >
+            <a href="#demo">
+              <ChevronDown className="text-zinc-500 scroll-indicator mx-auto" size={32} />
             </a>
-            <a href="#features">
-              <Button 
-                variant="outline" 
-                className="border-zinc-700 text-white hover:bg-zinc-800 px-8 py-6 text-lg rounded-sm"
-              >
-                See Features
-              </Button>
-            </a>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
+      </section>
 
-        {/* NFC Tap Animation - Triggers on Scroll */}
-        <motion.div 
-          className="relative flex justify-center items-center h-[500px]"
-          onViewportEnter={startAnimation}
-          viewport={{ once: true, amount: 0.3 }}
-        >
+      {/* Demo Section - NFC Animation on Scroll */}
+      <section id="demo" className="relative py-24 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 hero-glow opacity-50" />
+        
+        <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <span className="text-white">One Tap. </span>
+              <span className="text-[#FF3B30]">Instant Connection.</span>
+            </h2>
+            <p className="text-zinc-400 text-lg">Watch the magic happen</p>
+          </motion.div>
+
+          {/* NFC Tap Animation - Triggers on Scroll */}
+          <motion.div 
+            className="relative flex justify-center items-center h-[500px]"
+            onViewportEnter={startAnimation}
+            viewport={{ once: true, amount: 0.5 }}
+          >
           {/* iPhone Frame */}
           <motion.div 
             className="relative z-10"
