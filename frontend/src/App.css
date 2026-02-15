@@ -27,8 +27,8 @@
 /* Glassmorphism effect */
 .glass {
     backdrop-filter: blur(16px);
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Button hover effects */
@@ -81,4 +81,110 @@
 .feature-icon {
     background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), transparent);
     border: 1px solid rgba(255, 59, 48, 0.2);
+}
+
+/* iPhone Frame Styles */
+.iphone-frame {
+    width: 240px;
+    height: 480px;
+    background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 
+        0 0 0 2px #333,
+        0 0 0 4px #1a1a1a,
+        0 25px 50px -12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.iphone-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0f0f0f 0%, #1a1a1a 100%);
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Creative Feature Cards */
+.feature-card-creative {
+    background: linear-gradient(135deg, rgba(24, 24, 27, 0.8) 0%, rgba(24, 24, 27, 0.4) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.feature-card-creative::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 59, 48, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-card-creative:hover::before {
+    opacity: 1;
+}
+
+.feature-card-creative:hover {
+    background: linear-gradient(135deg, rgba(24, 24, 27, 0.9) 0%, rgba(39, 39, 42, 0.6) 100%);
+    border-color: rgba(255, 59, 48, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -15px rgba(255, 59, 48, 0.15);
+}
+
+.feature-icon-creative {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 59, 48, 0.15) 0%, rgba(255, 59, 48, 0.05) 100%);
+    border: 1px solid rgba(255, 59, 48, 0.2);
+    border-radius: 4px;
+    color: #FF3B30;
+    transition: all 0.3s ease;
+}
+
+.feature-card-creative:hover .feature-icon-creative {
+    background: linear-gradient(135deg, rgba(255, 59, 48, 0.25) 0%, rgba(255, 59, 48, 0.1) 100%);
+    box-shadow: 0 0 20px rgba(255, 59, 48, 0.2);
+}
+
+/* NFC Pulse animation */
+@keyframes nfc-pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+.nfc-pulse {
+    animation: nfc-pulse 1.5s ease-out infinite;
+}
+
+/* Noise background texture */
+.noise-bg {
+    position: relative;
+}
+
+.noise-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.02;
+    pointer-events: none;
 }

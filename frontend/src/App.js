@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "@/App.css";
 import axios from "axios";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { 
-  CreditCard, 
   Zap, 
   Users, 
   Bell, 
@@ -32,15 +31,27 @@ import { Toaster, toast } from "sonner";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Card image URL from user
+const CARD_IMAGE = "https://customer-assets.emergentagent.com/job_smart-metal-cards/artifacts/lqtvbm31_card.png";
+
 // Header Component
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <motion.header 
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 glass"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass' : 'bg-transparent'}`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
         <a href="#hero" className="text-2xl font-black tracking-tight text-white" style={{ fontFamily: 'Outfit, sans-serif' }}>
@@ -93,17 +104,30 @@ const Header = () => {
   );
 };
 
-// Hero Section
+// Hero Section with NFC Tap Animation
 const HeroSection = () => {
+  const [animationPhase, setAnimationPhase] = useState(0);
+
+  useEffect(() => {
+    const timer1 = setTimeout(() => setAnimationPhase(1), 500);
+    const timer2 = setTimeout(() => setAnimationPhase(2), 2000);
+    const timer3 = setTimeout(() => setAnimationPhase(3), 3500);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+    };
+  }, []);
+
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 hero-glow" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-24 grid md:grid-cols-2 gap-12 items-center relative z-10">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, delay: 3.5 }}
         >
           <h1 
             data-testid="hero-title"
@@ -140,28 +164,121 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative flex justify-center"
-        >
-          <div className="relative">
-            <div className="absolute inset-0 bg-[#FF3B30]/20 blur-3xl rounded-full" />
+        {/* NFC Tap Animation */}
+        <div className="relative flex justify-center items-center h-[500px]">
+          {/* iPhone Frame */}
+          <motion.div 
+            className="relative z-10"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <div className="iphone-frame">
+              {/* iPhone notch */}
+              <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-20" />
+              
+              {/* Screen content */}
+              <div className="iphone-screen">
+                {animationPhase >= 3 ? (
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="h-full flex flex-col items-center justify-center p-6 text-center"
+                  >
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
+                      className="w-20 h-20 rounded-full bg-[#FF3B30]/20 flex items-center justify-center mb-4"
+                    >
+                      <Check className="text-[#FF3B30]" size={40} />
+                    </motion.div>
+                    <h3 className="text-white font-bold text-lg mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>Contact Synced!</h3>
+                    <p className="text-zinc-400 text-sm">John Smith added to contacts</p>
+                    <div className="mt-4 w-full space-y-2">
+                      <div className="bg-zinc-800/50 rounded-sm p-3 text-left">
+                        <p className="text-zinc-500 text-xs">Email</p>
+                        <p className="text-white text-sm">john@synq.cards</p>
+                      </div>
+                      <div className="bg-zinc-800/50 rounded-sm p-3 text-left">
+                        <p className="text-zinc-500 text-xs">Phone</p>
+                        <p className="text-white text-sm">+31 6 1234 5678</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <div className="h-full flex flex-col items-center justify-center">
+                    <Smartphone className="text-zinc-700" size={48} />
+                    <p className="text-zinc-600 text-sm mt-4">Tap card to connect</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Animated Card */}
+          <motion.div
+            className="absolute z-20"
+            initial={{ 
+              opacity: 0, 
+              scale: 0.3, 
+              x: 200, 
+              y: -200, 
+              rotateX: 60, 
+              rotateY: -30,
+              rotateZ: 15 
+            }}
+            animate={{ 
+              opacity: animationPhase >= 1 ? 1 : 0,
+              scale: animationPhase >= 2 ? 0.6 : 0.8,
+              x: animationPhase >= 2 ? 0 : 100,
+              y: animationPhase >= 2 ? 140 : -100,
+              rotateX: animationPhase >= 2 ? 0 : 30,
+              rotateY: animationPhase >= 2 ? 0 : -15,
+              rotateZ: animationPhase >= 2 ? 0 : 10,
+            }}
+            transition={{ 
+              duration: 1.5, 
+              ease: "easeInOut",
+              delay: animationPhase === 1 ? 0 : 0.5
+            }}
+            style={{ perspective: 1000 }}
+          >
             <img 
-              src="https://images.unsplash.com/photo-1572798793517-03198986ca9e?crop=entropy&cs=srgb&fm=jpg&q=85&w=600"
-              alt="Premium Metal NFC Business Card"
-              className="relative z-10 rounded-sm glow-red float-animation max-w-md w-full"
-              style={{ filter: 'drop-shadow(0 0 30px rgba(255, 59, 48, 0.3))' }}
+              src={CARD_IMAGE}
+              alt="SYNQ Metal NFC Business Card"
+              className="w-64 h-auto rounded-lg"
+              style={{ 
+                filter: animationPhase >= 2 ? 'drop-shadow(0 0 30px rgba(255, 59, 48, 0.5))' : 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))',
+                transition: 'filter 0.5s ease'
+              }}
             />
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* NFC Pulse Effect */}
+          {animationPhase >= 2 && (
+            <>
+              <motion.div
+                className="absolute bottom-[100px] left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border-2 border-[#FF3B30]/30"
+                initial={{ scale: 0.5, opacity: 1 }}
+                animate={{ scale: 2, opacity: 0 }}
+                transition={{ duration: 1, repeat: 2, repeatDelay: 0.3 }}
+              />
+              <motion.div
+                className="absolute bottom-[100px] left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border-2 border-[#FF3B30]/50"
+                initial={{ scale: 0.5, opacity: 1 }}
+                animate={{ scale: 1.5, opacity: 0 }}
+                transition={{ duration: 1, repeat: 2, repeatDelay: 0.3, delay: 0.2 }}
+              />
+            </>
+          )}
+        </div>
       </div>
 
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
+        transition={{ delay: 4.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <a href="#features">
@@ -172,49 +289,57 @@ const HeroSection = () => {
   );
 };
 
-// Features Section
+// Creative Features Section - Timeline/Flow Style
 const FeaturesSection = () => {
   const features = [
     {
-      icon: <Smartphone size={28} />,
+      icon: <Smartphone size={32} />,
       title: "Tap to Connect",
-      description: "One tap shares your complete digital profile. Works with all NFC-enabled smartphones - no app required."
+      description: "One tap shares your complete digital profile. Works with all NFC-enabled smartphones - no app required.",
+      step: "01"
     },
     {
-      icon: <Users size={28} />,
+      icon: <Users size={32} />,
       title: "Capture Leads",
-      description: "Automatically collect contact information from everyone who taps your card. Build your network effortlessly."
+      description: "Automatically collect contact information from everyone who taps your card. Build your network effortlessly.",
+      step: "02"
     },
     {
-      icon: <RefreshCw size={28} />,
+      icon: <RefreshCw size={32} />,
       title: "Automated Follow-ups",
-      description: "Set up intelligent follow-up sequences. Never miss a connection with automated email and SMS outreach."
+      description: "Set up intelligent follow-up sequences. Never miss a connection with automated email and SMS outreach.",
+      step: "03"
     },
     {
-      icon: <BarChart3 size={28} />,
+      icon: <BarChart3 size={32} />,
       title: "Analytics Dashboard",
-      description: "Track every tap, view engagement metrics, and understand your networking ROI in real-time."
+      description: "Track every tap, view engagement metrics, and understand your networking ROI in real-time.",
+      step: "04"
     },
     {
-      icon: <Zap size={28} />,
+      icon: <Zap size={32} />,
       title: "Instant Updates",
-      description: "Update your contact info anytime. Your card always shares the latest details without reprinting."
+      description: "Update your contact info anytime. Your card always shares the latest details without reprinting.",
+      step: "05"
     },
     {
-      icon: <Bell size={28} />,
+      icon: <Bell size={32} />,
       title: "Smart Notifications",
-      description: "Get notified instantly when someone saves your contact or engages with your profile."
+      description: "Get notified instantly when someone saves your contact or engages with your profile.",
+      step: "06"
     }
   ];
 
   return (
-    <section id="features" className="py-24 md:py-32 relative noise-bg">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section id="features" className="py-24 md:py-32 relative overflow-hidden">
+      <div className="absolute inset-0 hero-glow opacity-30" />
+      
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <h2 
             data-testid="features-title"
@@ -229,26 +354,53 @@ const FeaturesSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Creative Timeline Layout */}
+        <div className="relative">
+          {/* Center line */}
+          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#FF3B30]/30 to-transparent" />
+          
           {features.map((feature, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: index * 0.1 }}
               data-testid={`feature-card-${index}`}
-              className="bg-zinc-900/50 border border-zinc-800 rounded-sm p-8 card-glow transition-all duration-500"
+              className={`relative flex items-center mb-12 md:mb-16 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
             >
-              <div className="feature-icon w-14 h-14 rounded-sm flex items-center justify-center mb-6 text-[#FF3B30]">
-                {feature.icon}
+              {/* Content Card */}
+              <div className={`flex-1 ${index % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16 md:text-left'}`}>
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className="feature-card-creative group"
+                >
+                  {/* Step number */}
+                  <span className={`text-6xl font-black text-[#FF3B30]/10 absolute ${index % 2 === 0 ? 'right-4' : 'left-4'} top-4`} style={{ fontFamily: 'Outfit, sans-serif' }}>
+                    {feature.step}
+                  </span>
+                  
+                  <div className={`flex items-start gap-4 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+                    <div className="feature-icon-creative shrink-0">
+                      {feature.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-white mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                        {feature.title}
+                      </h3>
+                      <p className="text-zinc-400 leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-3" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                {feature.title}
-              </h3>
-              <p className="text-zinc-400 leading-relaxed">
-                {feature.description}
-              </p>
+
+              {/* Center dot */}
+              <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#FF3B30] ring-4 ring-[#FF3B30]/20" />
+              
+              {/* Spacer for alternating layout */}
+              <div className="hidden md:block flex-1" />
             </motion.div>
           ))}
         </div>
