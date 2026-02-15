@@ -1,34 +1,84 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+/* Synq Landing Page Styles */
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+.App {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    background-color: #050505;
 }
 
-.App-link {
-    color: #61dafb;
+/* Metal card floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotateY(-5deg);
+    }
+    50% {
+        transform: translateY(-20px) rotateY(5deg);
+    }
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+.float-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Hero glow background */
+.hero-glow {
+    background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.15) 0%, transparent 60%);
+}
+
+/* Glassmorphism effect */
+.glass {
+    backdrop-filter: blur(16px);
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Button hover effects */
+.btn-primary {
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 59, 48, 0.4);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+/* Card hover glow */
+.card-glow:hover {
+    box-shadow: 0 0 40px -5px rgba(220, 38, 38, 0.25);
+    border-color: rgba(255, 59, 48, 0.3);
+}
+
+/* Scroll indicator animation */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
     }
-    to {
-        transform: rotate(360deg);
+    50% {
+        transform: translateY(10px);
     }
+}
+
+.scroll-indicator {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* Form input styling */
+.form-input {
+    background: rgba(24, 24, 27, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: rgba(255, 59, 48, 0.5);
+    box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.1);
+}
+
+/* Feature icon container */
+.feature-icon {
+    background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), transparent);
+    border: 1px solid rgba(255, 59, 48, 0.2);
 }
