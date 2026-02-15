@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import "@/App.css";
 import axios from "axios";
 import { motion, useScroll, useTransform } from "framer-motion";
