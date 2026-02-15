@@ -212,7 +212,7 @@ const HeroSection = () => {
           </motion.div>
 
           {/* Animation Container */}
-          <div className="relative flex justify-center items-center h-[420px] w-full max-w-xl">
+          <div className="relative flex justify-center items-center h-[380px] w-full max-w-xl">
             
             {/* iPhone Frame */}
             <div className="relative z-10">
