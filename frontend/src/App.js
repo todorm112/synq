@@ -104,20 +104,19 @@ const Header = () => {
   );
 };
 
-// Hero Section with NFC Tap Animation
+// Hero Section with NFC Tap Animation on Scroll
 const HeroSection = () => {
   const [animationPhase, setAnimationPhase] = useState(0);
+  const [hasTriggered, setHasTriggered] = useState(false);
 
-  useEffect(() => {
-    const timer1 = setTimeout(() => setAnimationPhase(1), 500);
-    const timer2 = setTimeout(() => setAnimationPhase(2), 2000);
-    const timer3 = setTimeout(() => setAnimationPhase(3), 3500);
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, []);
+  const startAnimation = () => {
+    if (hasTriggered) return;
+    setHasTriggered(true);
+    
+    setTimeout(() => setAnimationPhase(1), 300);
+    setTimeout(() => setAnimationPhase(2), 1500);
+    setTimeout(() => setAnimationPhase(3), 3000);
+  };
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -127,7 +126,7 @@ const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 3.5 }}
+          transition={{ duration: 0.8 }}
         >
           <h1 
             data-testid="hero-title"
