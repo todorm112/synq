@@ -199,10 +199,10 @@ const HeroSection = () => {
         
         <div className="sticky top-0 h-[90vh] flex flex-col items-center justify-center pt-16">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-8"
+            className="text-center mb-4"
           >
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
               <span className="text-white">One Tap. </span>
