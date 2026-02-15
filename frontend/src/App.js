@@ -373,6 +373,249 @@ const HeroSection = () => {
   );
 };
 
+// Stats Section
+const StatsSection = () => {
+  const stats = [
+    {
+      icon: <CreditCard size={28} />,
+      value: "500+",
+      label: "Cards Sold"
+    },
+    {
+      icon: <Star size={28} />,
+      value: "99%",
+      label: "Satisfaction Rate"
+    },
+    {
+      icon: <TrendingUp size={28} />,
+      value: "15,000+",
+      label: "Connections Made"
+    }
+  ];
+
+  return (
+    <section className="py-16 border-y border-zinc-800/50 bg-zinc-900/30">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="flex flex-col items-center text-center"
+            >
+              <div className="w-14 h-14 rounded-sm bg-[#FF3B30]/10 border border-[#FF3B30]/20 flex items-center justify-center mb-4 text-[#FF3B30]">
+                {stat.icon}
+              </div>
+              <h3 className="text-4xl md:text-5xl font-black text-white mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                {stat.value}
+              </h3>
+              <p className="text-zinc-400 text-sm uppercase tracking-wider">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Reviews Section
+const ReviewsSection = () => {
+  const reviews = [
+    {
+      name: "Sarah Mitchell",
+      role: "CEO, TechVentures",
+      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
+      rating: 5,
+      text: "The Synq card has completely transformed how I network. I've captured 3x more leads at conferences, and the automated follow-ups are a game-changer."
+    },
+    {
+      name: "Marcus Chen",
+      role: "Sales Director, Innovate Inc",
+      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+      rating: 5,
+      text: "Best investment for my sales team. The analytics dashboard shows exactly who's engaging with our cards. Premium quality that impresses every client."
+    },
+    {
+      name: "Emma Rodriguez",
+      role: "Founder, Design Studio",
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+      rating: 5,
+      text: "Finally, a business card that matches the quality of my brand. The metal finish is stunning, and clients always comment on how unique it is."
+    }
+  ];
+
+  return (
+    <section className="py-24 md:py-32 relative">
+      <div className="absolute inset-0 hero-glow opacity-30" />
+      
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 
+            className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
+            style={{ fontFamily: 'Outfit, sans-serif' }}
+          >
+            <span className="text-white">Loved by </span>
+            <span className="text-[#FF3B30]">Professionals</span>
+          </h2>
+          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+            See what our customers have to say about their Synq experience
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {reviews.map((review, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="bg-zinc-900/60 border border-zinc-800 rounded-sm p-6 relative card-glow transition-all duration-500"
+            >
+              {/* Quote icon */}
+              <Quote className="absolute top-4 right-4 text-[#FF3B30]/20" size={32} />
+              
+              {/* Stars */}
+              <div className="flex gap-1 mb-4">
+                {[...Array(review.rating)].map((_, i) => (
+                  <Star key={i} size={16} className="fill-[#FF3B30] text-[#FF3B30]" />
+                ))}
+              </div>
+              
+              {/* Review text */}
+              <p className="text-zinc-300 leading-relaxed mb-6">
+                "{review.text}"
+              </p>
+              
+              {/* Reviewer info */}
+              <div className="flex items-center gap-3">
+                <img 
+                  src={review.image}
+                  alt={review.name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-zinc-700"
+                />
+                <div>
+                  <h4 className="text-white font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                    {review.name}
+                  </h4>
+                  <p className="text-zinc-500 text-sm">{review.role}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// FAQ Section
+const FAQSection = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+  
+  const faqs = [
+    {
+      question: "How does the NFC technology work?",
+      answer: "Our metal cards contain an embedded NFC chip. When someone taps their smartphone on your card, it instantly opens your digital profile - no app needed. Works with all modern iPhones and Android devices."
+    },
+    {
+      question: "Can I update my contact information after ordering?",
+      answer: "Yes! Your card links to your digital profile which you can update anytime. Change your phone number, email, social links, or job title without needing a new card."
+    },
+    {
+      question: "What's included in the €40 card price?",
+      answer: "You get a premium metal NFC card with custom engraving, a lifetime digital profile, basic analytics to track card taps, and free shipping within the EU."
+    },
+    {
+      question: "How long does shipping take?",
+      answer: "Standard production takes 5-7 business days. Shipping within the EU is 2-4 business days. Express options are available for urgent orders."
+    },
+    {
+      question: "What's the difference between the card and enterprise plans?",
+      answer: "The €40 card includes basic features perfect for individuals. Enterprise plans add advanced lead capture, automated follow-up sequences, team analytics, CRM integrations, and dedicated support for businesses."
+    },
+    {
+      question: "Are the cards durable?",
+      answer: "Absolutely. Our cards are made from premium stainless steel with a matte black finish. They're designed to last a lifetime and won't bend, break, or fade like paper cards."
+    }
+  ];
+
+  return (
+    <section id="faq" className="py-24 md:py-32 relative noise-bg">
+      <div className="max-w-3xl mx-auto px-6 md:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 
+            className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
+            style={{ fontFamily: 'Outfit, sans-serif' }}
+          >
+            <span className="text-white">Frequently Asked </span>
+            <span className="text-[#FF3B30]">Questions</span>
+          </h2>
+          <p className="text-zinc-400 text-lg">
+            Everything you need to know about Synq cards
+          </p>
+        </motion.div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05 }}
+              className="border border-zinc-800 rounded-sm overflow-hidden"
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                className="w-full flex items-center justify-between p-5 text-left bg-zinc-900/50 hover:bg-zinc-900/80 transition-colors"
+              >
+                <span className="text-white font-medium pr-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  {faq.question}
+                </span>
+                <motion.div
+                  animate={{ rotate: openIndex === index ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex-shrink-0"
+                >
+                  <ChevronDown className="text-[#FF3B30]" size={20} />
+                </motion.div>
+              </button>
+              
+              <motion.div
+                initial={false}
+                animate={{ 
+                  height: openIndex === index ? 'auto' : 0,
+                  opacity: openIndex === index ? 1 : 0
+                }}
+                transition={{ duration: 0.3 }}
+                className="overflow-hidden"
+              >
+                <p className="p-5 pt-0 text-zinc-400 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </motion.div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // Creative Features Section - Timeline/Flow Style
 const FeaturesSection = () => {
   const features = [
