@@ -104,19 +104,34 @@ const Header = () => {
   );
 };
 
-// Hero Section with NFC Tap Animation on Scroll
+// Hero Section with Scroll-Driven NFC Animation
 const HeroSection = () => {
-  const [animationPhase, setAnimationPhase] = useState(0);
-  const [hasTriggered, setHasTriggered] = useState(false);
+  const containerRef = useRef(null);
+  const [hasConnected, setHasConnected] = useState(false);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
 
-  const startAnimation = () => {
-    if (hasTriggered) return;
-    setHasTriggered(true);
-    
-    setTimeout(() => setAnimationPhase(1), 300);
-    setTimeout(() => setAnimationPhase(2), 1500);
-    setTimeout(() => setAnimationPhase(3), 3000);
-  };
+  // Card animation values based on scroll
+  const cardX = useTransform(scrollYProgress, [0, 0.3, 0.5], [300, 100, 0]);
+  const cardY = useTransform(scrollYProgress, [0, 0.3, 0.5], [-200, -50, 120]);
+  const cardScale = useTransform(scrollYProgress, [0, 0.3, 0.5], [0.4, 0.6, 0.55]);
+  const cardRotateX = useTransform(scrollYProgress, [0, 0.3, 0.5], [45, 20, 0]);
+  const cardRotateY = useTransform(scrollYProgress, [0, 0.3, 0.5], [-30, -15, 0]);
+  const cardRotateZ = useTransform(scrollYProgress, [0, 0.3, 0.5], [20, 10, 0]);
+  const cardOpacity = useTransform(scrollYProgress, [0, 0.15, 0.5], [0, 1, 1]);
+  
+  // Phone glow intensity
+  const glowOpacity = useTransform(scrollYProgress, [0.35, 0.5], [0, 0.6]);
+  
+  // Track when card "touches" phone
+  scrollYProgress.on("change", (value) => {
+    if (value >= 0.48 && !hasConnected) {
+      setHasConnected(true);
+    }
+  });
 
   return (
     <>
@@ -178,30 +193,180 @@ const HeroSection = () => {
         </div>
       </section>
 
-      {/* Demo Section - NFC Animation on Scroll */}
-      <section id="demo" className="relative py-24 md:py-32 overflow-hidden">
+      {/* Demo Section - Scroll-Driven NFC Animation */}
+      <section id="demo" ref={containerRef} className="relative min-h-[150vh] overflow-hidden">
         <div className="absolute inset-0 hero-glow opacity-50" />
         
-        <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div className="sticky top-0 h-screen flex flex-col items-center justify-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-8"
           >
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
               <span className="text-white">One Tap. </span>
               <span className="text-[#FF3B30]">Instant Connection.</span>
             </h2>
-            <p className="text-zinc-400 text-lg">Watch the magic happen</p>
+            <p className="text-zinc-400 text-lg">Scroll to see the magic</p>
           </motion.div>
 
-          {/* NFC Tap Animation - Triggers on Scroll */}
-          <motion.div 
-            className="relative flex justify-center items-center h-[500px]"
-            onViewportEnter={startAnimation}
-            viewport={{ once: true, amount: 0.5 }}
-          >
+          {/* Animation Container */}
+          <div className="relative flex justify-center items-center h-[500px] w-full max-w-xl">
+            
+            {/* iPhone Frame */}
+            <div className="relative z-10">
+              {/* Phone glow effect */}
+              <motion.div 
+                className="absolute -inset-8 bg-[#FF3B30] rounded-full blur-3xl"
+                style={{ opacity: glowOpacity }}
+              />
+              
+              <div className="iphone-frame relative">
+                {/* iPhone notch */}
+                <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-20" />
+                
+                {/* Screen content */}
+                <div className="iphone-screen">
+                  {hasConnected ? (
+                    <motion.div 
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5, ease: "easeOut" }}
+                      className="h-full flex flex-col items-center justify-center p-4"
+                    >
+                      {/* Success checkmark */}
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
+                        className="w-12 h-12 rounded-full bg-[#FF3B30] flex items-center justify-center mb-3"
+                      >
+                        <Check className="text-white" size={24} />
+                      </motion.div>
+                      
+                      <p className="text-[#FF3B30] text-xs font-semibold mb-4">CONTACT SYNCED</p>
+                      
+                      {/* Profile Card */}
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="w-full bg-zinc-800/80 rounded-lg p-4 border border-zinc-700"
+                      >
+                        {/* Profile Header */}
+                        <div className="flex items-center gap-3 mb-4">
+                          <img 
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+                            alt="John Doe"
+                            className="w-14 h-14 rounded-full object-cover border-2 border-[#FF3B30]"
+                          />
+                          <div>
+                            <h3 className="text-white font-bold text-base" style={{ fontFamily: 'Outfit, sans-serif' }}>John Doe</h3>
+                            <p className="text-zinc-400 text-xs">Marketing Director</p>
+                          </div>
+                        </div>
+                        
+                        {/* Contact Info */}
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2 text-sm">
+                            <div className="w-6 h-6 rounded bg-zinc-700 flex items-center justify-center">
+                              <svg className="w-3 h-3 text-[#FF3B30]" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                              </svg>
+                            </div>
+                            <span className="text-zinc-300 text-xs">john@synq.cards</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm">
+                            <div className="w-6 h-6 rounded bg-zinc-700 flex items-center justify-center">
+                              <svg className="w-3 h-3 text-[#FF3B30]" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                              </svg>
+                            </div>
+                            <span className="text-zinc-300 text-xs">+31 6 1234 5678</span>
+                          </div>
+                        </div>
+                        
+                        {/* Save Button */}
+                        <motion.button
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 0.5 }}
+                          className="w-full mt-4 bg-[#FF3B30] text-white text-xs font-semibold py-2 rounded"
+                        >
+                          Save Contact
+                        </motion.button>
+                      </motion.div>
+                    </motion.div>
+                  ) : (
+                    <div className="h-full flex flex-col items-center justify-center">
+                      <Smartphone className="text-zinc-600" size={40} />
+                      <p className="text-zinc-500 text-sm mt-4">Scroll to tap card</p>
+                      <motion.div 
+                        className="mt-4 flex flex-col items-center"
+                        animate={{ y: [0, 5, 0] }}
+                        transition={{ repeat: Infinity, duration: 1.5 }}
+                      >
+                        <ChevronDown className="text-zinc-600" size={20} />
+                      </motion.div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Animated Card - Scroll Driven */}
+            <motion.div
+              className="absolute z-20"
+              style={{
+                x: cardX,
+                y: cardY,
+                scale: cardScale,
+                rotateX: cardRotateX,
+                rotateY: cardRotateY,
+                rotateZ: cardRotateZ,
+                opacity: cardOpacity,
+                perspective: 1000
+              }}
+            >
+              <img 
+                src={CARD_IMAGE}
+                alt="SYNQ Metal NFC Business Card"
+                className="w-72 h-auto rounded-lg"
+                style={{ 
+                  filter: hasConnected 
+                    ? 'drop-shadow(0 0 40px rgba(255, 59, 48, 0.6))' 
+                    : 'drop-shadow(0 15px 30px rgba(0,0,0,0.6))'
+                }}
+              />
+            </motion.div>
+
+            {/* NFC Pulse Effect - Shows near connection */}
+            {hasConnected && (
+              <>
+                <motion.div
+                  className="absolute z-5 w-40 h-40 rounded-full border-2 border-[#FF3B30]/40"
+                  initial={{ scale: 0.5, opacity: 1 }}
+                  animate={{ scale: 2.5, opacity: 0 }}
+                  transition={{ duration: 1.2, repeat: 3, ease: "easeOut" }}
+                  style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
+                />
+                <motion.div
+                  className="absolute z-5 w-40 h-40 rounded-full border-2 border-[#FF3B30]/60"
+                  initial={{ scale: 0.5, opacity: 1 }}
+                  animate={{ scale: 2, opacity: 0 }}
+                  transition={{ duration: 1.2, repeat: 3, ease: "easeOut", delay: 0.2 }}
+                  style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
+                />
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
           {/* iPhone Frame */}
           <motion.div 
             className="relative z-10"
