@@ -457,30 +457,6 @@ const HeroSection = () => {
             />
           </motion.div>
 
-          {/* NFC Pulse Effect */}
-          {animationPhase >= 2 && (
-            <>
-              <motion.div
-                className="absolute bottom-[100px] left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border-2 border-[#FF3B30]/30"
-                initial={{ scale: 0.5, opacity: 1 }}
-                animate={{ scale: 2, opacity: 0 }}
-                transition={{ duration: 1, repeat: 2, repeatDelay: 0.3 }}
-              />
-              <motion.div
-                className="absolute bottom-[100px] left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border-2 border-[#FF3B30]/50"
-                initial={{ scale: 0.5, opacity: 1 }}
-                animate={{ scale: 1.5, opacity: 0 }}
-                transition={{ duration: 1, repeat: 2, repeatDelay: 0.3, delay: 0.2 }}
-              />
-            </>
-          )}
-        </motion.div>
-      </div>
-    </section>
-  </>
-  );
-};
-
 // Creative Features Section - Timeline/Flow Style
 const FeaturesSection = () => {
   const features = [
