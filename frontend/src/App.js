@@ -14,7 +14,12 @@ import {
   RefreshCw,
   ChevronDown,
   Menu,
-  X
+  X,
+  Star,
+  CreditCard,
+  TrendingUp,
+  ChevronUp,
+  Quote
 } from "lucide-react";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
